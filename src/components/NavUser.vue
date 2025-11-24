@@ -14,6 +14,7 @@ import {
 import { SidebarMenu, SidebarMenuButton, SidebarMenuItem, useSidebar } from './ui/sidebar'
 import { useAuthStore } from '@/stores/auth'
 import { useRouter } from 'vue-router'
+import logo from '@/assets/PEC.png'
 
 const router = useRouter()
 const authStore = useAuthStore()
@@ -36,7 +37,7 @@ const { isMobile } = useSidebar()
             class="data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground"
           >
             <Avatar class="h-8 w-8 rounded-lg">
-              <AvatarImage :src="authStore.user?.avatar" :alt="authStore.user?.USER_NAME" />
+              <AvatarImage :src="logo" :alt="authStore.user?.USER_NAME" />
               <AvatarFallback class="rounded-lg">
                 {{ authStore.user?.USER_NAME?.charAt(0) || 'U' }}</AvatarFallback
               >
@@ -59,7 +60,7 @@ const { isMobile } = useSidebar()
           <DropdownMenuLabel class="p-0 font-normal">
             <div class="flex items-center gap-2 px-1 py-1.5 text-left text-sm">
               <Avatar class="h-8 w-8 rounded-lg">
-                <AvatarImage :src="authStore.user.avatar" :alt="authStore.user.USER_NAME" />
+                <AvatarImage :src="logo" :alt="authStore.user.USER_NAME" />
                 <AvatarFallback class="rounded-lg">
                   {{ authStore.user?.USER_NAME?.charAt(0) || 'U' }}
                 </AvatarFallback>

@@ -18,6 +18,7 @@ import {
 } from '@/components/ui/table'
 import { ChevronLeftIcon, ChevronRightIcon, Download, Printer } from 'lucide-vue-next'
 import Button from '../ui/button/Button.vue'
+import { onMounted } from 'vue'
 
 const props = defineProps<{
   columns: ColumnDef<TData, TValue>[]

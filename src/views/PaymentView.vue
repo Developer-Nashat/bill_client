@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, computed, onMounted, nextTick, reactive } from 'vue'
+import { ref, computed, onMounted, reactive } from 'vue'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import {
@@ -13,7 +13,7 @@ import {
 } from '@/components/ui/table'
 import { Badge } from '@/components/ui/badge'
 import { format } from 'date-fns'
-import { ar } from 'date-fns/locale'
+import { ar, se } from 'date-fns/locale'
 import { Textarea } from '@/components/ui/textarea'
 import paymentService from '@/services/paymentService'
 import { useAuthStore } from '@/stores/auth'
@@ -22,6 +22,7 @@ import { useToast } from '@/composables/useToast'
 import type { CustomerDetail } from '@/types/customerDetail'
 import type { Bill } from '@/types/Bill'
 import billService from '@/services/billService'
+import { useRouter } from 'vue-router'
 
 const customers = ref<CustomerDetail[]>([])
 const bill = ref<Bill | null>()
@@ -47,6 +48,25 @@ const userAuth = useAuthStore()
 const { showSuccessToast } = useToast()
 const { showInfoToast } = useToast()
 const { showErrorToast } = useToast()
+
+const router = useRouter()
+
+onMounted(async () => {
+  try {
+    loading.value = true
+
+    const res = await paymentService.getMaxSeqNo(userAuth.user.BRANCH_NO)
+
+    seq_no.value = res.data.MAX_SEQ_NO++
+
+    // seq_no.value <= seq ? (seq_no.value = seq + 1) : (seq_no.value = seq_no.value + 1)
+  } catch (err) {
+    error.value = err.response?.data?.message || 'خطاء في الحصول على المشتركين'
+    console.error('خطاء في الحصول على المشتركين:', err)
+  } finally {
+    loading.value = false
+  }
+})
 
 // defineExpose({ focus: () => paymentAmountRef.value?.focus() })
 
@@ -92,10 +112,6 @@ const handleFetchCustomer = async () => {
         userAuth.user.BRANCH_NO,
       )
 
-      const response = await paymentService.getMaxSeqNo(userAuth.user.BRANCH_NO)
-
-      seq_no.value = response.data
-
       customerPayment = paymentRes.data
 
       selectedCustomer.value = customer
@@ -126,21 +142,25 @@ const handleKeyDown = (e: KeyboardEvent) => {
 const handleAddPayment = async () => {
   if (!selectedCustomer.value || !paymentAmount.value) return
   try {
+    seq_no.value++
+
     const newPayment: CustomerPayment = {
       CUSTOMER_PAYMENT_ID: `RCP-${Date.now().toString().slice(-6)}`,
       CONTRACT_NO: selectedCustomer.value.CONTRACT_NO,
       PAYMENT_DATE: format(new Date(date.value), 'yyyy-MM-dd HH:mm:ss'),
       PAYMENT_AMOUNT: paymentAmount.value,
       SEQ_NO: seq_no.value,
-      CASHIER_NO: cashierNo.value,
+      CASHIER_NO: userAuth.user.CASHIER_NO || 0,
       ISPAID: 1,
       ISPARTIAL: paymentAmount.value < currentDue.value ? 1 : 0,
       BRANCH_NO: selectedCustomer.value.BRANCH_NO,
       CUSTOMER_NAME: selectedCustomer.value.NAME,
-      ADDRESS: selectedCustomer.value.ADD_1,
+      READER_ROUTE_NO: selectedCustomer.value.READER_ROUTE_NO,
+      AREA_CODE: selectedCustomer.value.AREA_CODE,
       CUR_EXTRA_AMT4: bill.value?.CUR_EXTRA_AMT4 ?? 0,
       TARRIFF_NO: selectedCustomer.value.TYPE_OF_CUSTOMER,
       TYPE_NAME: selectedCustomer.value.TYPE_NAME,
+      BRANCH_NAME: selectedCustomer.value.BRANCH_NAME,
     }
 
     payments.push(newPayment)
@@ -173,7 +193,14 @@ const handleSaveAll = async () => {
 
     showSuccessToast('تم حفظ التسديدات بنجاح')
 
-    return response.data
+    console.log('response.data: ', response.data)
+
+    router.push({
+      name: 'PrintElectricityBill',
+      state: { payments: response.data },
+    })
+
+    // return response.data
   } catch (err: any) {
     error.value = err.response?.data?.message || 'فشل في حفظ التسديدات'
     showErrorToast(error.value ?? 'حدث خطاء ، يرجى المحاولة لاحقًا')
@@ -185,24 +212,6 @@ const handleSaveAll = async () => {
 const handleRemovePayment = (index: number) => {
   payments.splice(index, 1)
 }
-
-// Lifecycle hooks
-onMounted(async () => {
-  // Mocked customers data (replace with actual API call)
-  try {
-    loading.value = true
-
-    const response = await paymentService.getCustomers(userAuth.user.BRANCH_NO)
-
-    showInfoToast(userAuth.user.BRANCH_NO)
-    customers.value = response.data
-  } catch (err: any) {
-    error.value = err.response?.data?.message || 'خطاء في الحصول على المشتركين'
-    console.error('خطاء في الحصول على المشتركين:', err)
-  } finally {
-    loading.value = false
-  }
-})
 </script>
 
 <template>

@@ -31,8 +31,10 @@ export interface CustomerPayment {
   ISPAID?: number | null
   ISPARTIAL?: number | null
   BRANCH_NO: number
-  ADDRESS?: string
+  BRANCH_NAME?: string
+  READER_ROUTE_NO?: string
   IS_CLOSED?: number
+  AREA_CODE?: number
 }
 
 export interface Period {
@@ -82,7 +84,7 @@ export interface Form {
 export interface UserPermission {
   USER_ID: number
   BRANCH_NO: number
-  FORM_ID: number
+  PAGE_ID: number
   IS_SEL?: number
   IS_INS?: number
   IS_MOD?: number
@@ -96,7 +98,9 @@ export interface User {
   FULL_NAME?: string
   IS_ACTIVE?: number
   BRANCH_NO: number
+  BRANCH_NAME?: string
   CASHIER_NO?: number
+  CASHIER_NAME?: string
   ACTIVE_BRANCH?: number
 }
 
@@ -121,4 +125,102 @@ export interface ExportResponse {
   success: boolean
   message?: string
   filePath?: string
+}
+
+export interface TafqeetOptions {
+  currency?: string // اسم العملة (اختياري)
+  feminine?: boolean // مؤنث (true) أو مذكر (false)
+}
+
+export interface ConversionOptions {
+  currency?: {
+    main?: string
+    fractional?: string
+  }
+  language?: 'ar' | 'en'
+  format?: 'full' | 'short'
+}
+
+export interface CurrencyConfig {
+  main: {
+    singular: string
+    plural: string
+    dual?: string
+  }
+  fractional: {
+    singular: string
+    plural: string
+    dual?: string
+  }
+}
+
+export interface ProcessPaymentRequest {
+  payments: CustomerPayment[]
+  branch_no: number
+  connString?: string
+}
+
+export interface ProcessPaymentResponse {
+  success: boolean
+  message: string
+  masterGroups: number
+  totalPayments: number
+  groups: Array<{
+    mainGroupNo: number
+    paymentCount: number
+    totalAmount: number
+    branchNo: number
+    paymentDate: string
+  }>
+}
+
+export interface PaymentGroup {
+  mainGroupNo: number
+  paymentCount: number
+  totalAmount: number
+  branchNo: number
+  paymentDate: string
+}
+
+export interface PaymentSearchParams {
+  branch_no: number
+  start_date?: string
+  end_date?: string
+  contract_no?: number
+  cashier_no?: number
+  connString?: any
+}
+
+export interface MasterDailyPayments {
+  MAIN_GROUP_NO: number
+  SUM_CONTRACT_NO: number | null
+  SUM_AMOUNT: number | null
+  SUM_TRANSACTIONS: number | null
+  CASHIER_NO: number | null
+  PAYMENT_DATE: string | null
+  VALIDATED: number | null
+  USER_ADD: number | null
+  BRANCH_NO: number
+}
+
+export interface DailyPayments {
+  MAIN_GROUP_NO: number
+  CONTRACT_NO: number
+  PAY_DATE: string | null
+  CASHIER_NO: number | null
+  SEQ_NO: number | null
+  NOT_NORMAL: number | null
+  AMOUNT: number | null
+  BRANCH_NO: number
+}
+
+export interface Page {
+  ID: number
+  NAME: string
+  TYPE_ID: number
+}
+
+export interface AuthenticatedUser extends User {
+  permissions?: UserPermission[]
+  pages?: Page[]
 }

@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { ref, reactive, onMounted, computed } from 'vue'
 import { Button } from '@/components/ui/button'
-import * as XLSX from 'xlsx'
 import { useToast } from '@/composables/useToast'
 import branchService from '@/services/branchService'
 import type { Branch, Period } from '@/types/types'
@@ -116,6 +115,8 @@ const processPeriods = async () => {
       // isExporting.value = false
       return
     }
+
+    console.log(branch.value?.CONN_STRING)
     branch.value =
       branchesArray.value.find((branch) => branch.BRANCH_NAME === values.BRANCH_NAME) ?? null
 
@@ -272,67 +273,7 @@ const importPeriods = async () => {
                   </ComboboxGroup>
                 </ComboboxList>
               </Combobox>
-              <!-- <Button
-                variant="outline"
-                role="combobox"
-                :class="
-                  cn(
-                    'w-full justify-between h-12 px-4 border-gray-300',
-                    !values.BRANCH_NAME && 'text-muted-foreground',
-                  )
-                "
-              >
-                {{
-                  values.BRANCH_NAME
-                    ? branchesArray.find(
-                        (branch: Branch) => branch.BRANCH_NAME === values.BRANCH_NAME,
-                      )?.BRANCH_NAME
-                    : 'اختر المنطقة...'
-                }}
-                <ChevronsUpDown class="ml-2 h-4 w-4 shrink-0 opacity-50" />
-              </Button> -->
-              <!-- </PopoverTrigger>
-                <PopoverContent
-                  class="w-full p-0"
-                  style="width: var(--radix-popover-trigger-width)"
-                >
-                  <Command>
-                    <CommandInput placeholder="البحث عن المنطقة..." class="h-9" />
-                    <CommandEmpty>لم يتم العثور على منطقة</CommandEmpty>
-                    <CommandList>
-                      <CommandGroup>
-                        <CommandItem
-                          v-for="brnach in branchesArray"
-                          :key="brnach.BRANCH_NO"
-                          :value="brnach.BRANCH_NAME"
-                          @select="
-                            () => {
-                              setFieldValue('BRANCH_NAME', brnach.BRANCH_NAME)
-                              setFieldValue('BRANCH_NO', brnach.BRANCH_NO)
-                              connectionString(brnach)
-                            }
-                          "
-                          class="flex items-center py-3 px-4"
-                        >
-                          <div class="flex-1">{{ brnach.BRANCH_NAME }}</div>
-                          <ComboboxItemIndicator>
-                            <Check
-                              :class="
-                                cn(
-                                  'ml-auto h-4 w-4',
-                                  brnach.BRANCH_NO === values.BRANCH_NO
-                                    ? 'opacity-100'
-                                    : 'opacity-0',
-                                )
-                              "
-                            />
-                          </ComboboxItemIndicator>
-                        </CommandItem>
-                      </CommandGroup>
-                    </CommandList>
-                  </Command>
-                </PopoverContent>
-              </Popover> -->
+
               <FormMessage class="text-red-500 text-xs mt-1" />
             </FormItem>
           </FormField>

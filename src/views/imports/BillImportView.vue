@@ -28,6 +28,7 @@ import {
   ComboboxList,
   ComboboxTrigger,
 } from '@/components/ui/combobox'
+import Label from '@/components/ui/label/Label.vue'
 
 const processedBills = ref<Bill[]>([])
 const isLoading = ref(false)
@@ -82,8 +83,6 @@ onMounted(async () => {
     const response = await branchService.getBranchesByUser()
 
     branches.value = response.data
-
-    console.log(branches.value)
   } catch (err) {
     const error = err as { response: { data: { message: string } } }
     errorMessage.value = error.response?.data?.message || 'Failed to load branches'
@@ -228,7 +227,7 @@ const importBills = async () => {
         <form @submit.prevent="processBills" class="space-y-6">
           <FormField name="branches">
             <FormItem class="flex flex-col">
-              <label class="block text-sm font-medium text-gray-700 mb-2">المنطقة</label>
+              <Label class="block text-sm font-medium text-gray-700 mb-2">المنطقة</Label>
 
               <Combobox by="label" class="w-full">
                 <FormControl class="w-full p-0">

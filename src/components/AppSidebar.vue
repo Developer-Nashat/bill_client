@@ -29,16 +29,6 @@ const data = {
       logo: Zap,
       plan: 'للمناطق',
     },
-    // {
-    //   name: 'Acme Corp.',
-    //   logo: AudioWaveform,
-    //   plan: 'Startup',
-    // },
-    // {
-    //   name: 'Evil Corp.',
-    //   logo: Command,
-    //   plan: 'Free',
-    // },
   ],
   navMain: [
     {
@@ -50,15 +40,30 @@ const data = {
         {
           title: 'استيراد الفواتير',
           url: '/import-bill',
+          pageName: 'import-bill', // Fixed: should match route meta pageName
+          pageId: 1,
+          requiredPermission: 'SELECT',
         },
         {
           title: 'استيراد الفترات',
           url: '/import-period',
+          pageName: 'import-period', // Fixed: should match route meta pageName
+          pageId: 2,
+          requiredPermission: 'SELECT',
         },
-
         {
-          title: 'استيراد تفاصيل المشتركين',
+          title: 'استيراد المشتركين',
           url: '/import-customers',
+          pageName: 'import-customers', // Fixed: should match route meta pageName
+          pageId: 3,
+          requiredPermission: 'SELECT',
+        },
+        {
+          title: 'استيراد أمناء الصندوق',
+          url: '/import-cashiers',
+          pageName: 'import-cashiers', // Fixed: should match route meta pageName
+          pageId: 4,
+          requiredPermission: 'SELECT',
         },
       ],
     },
@@ -71,71 +76,39 @@ const data = {
         {
           title: 'تحصيل الفواتير',
           url: '/payments',
+          pageName: 'payments', // Fixed: should match route meta pageName
+          pageId: 5,
+          requiredPermission: 'SELECT',
+        },
+        {
+          title: 'معالجة المدفوعات',
+          url: '/process-payment',
+          pageName: 'process-payment', // Fixed: should match route meta pageName
+          pageId: 6,
+          requiredPermission: 'SELECT',
         },
       ],
     },
+    // Add more menu items as needed
     // {
-    //   title: 'Models',
+    //   title: 'التقارير',
     //   url: '#',
-    //   icon: Bot,
+    //   icon: PieChart,
+    //   isActive: true,
     //   items: [
     //     {
-    //       title: 'Genesis',
-    //       url: '#',
+    //       title: 'تقارير التحصيل',
+    //       url: '/reports-payments',
+    //       pageName: 'reports-payments',
+    //       pageId: 7,
+    //       requiredPermission: 'SELECT'
     //     },
     //     {
-    //       title: 'Explorer',
-    //       url: '#',
-    //     },
-    //     {
-    //       title: 'Quantum',
-    //       url: '#',
-    //     },
-    //   ],
-    // },
-    // {
-    //   title: 'Documentation',
-    //   url: '#',
-    //   icon: BookOpen,
-    //   items: [
-    //     {
-    //       title: 'Introduction',
-    //       url: '#',
-    //     },
-    //     {
-    //       title: 'Get Started',
-    //       url: '#',
-    //     },
-    //     {
-    //       title: 'Tutorials',
-    //       url: '#',
-    //     },
-    //     {
-    //       title: 'Changelog',
-    //       url: '#',
-    //     },
-    //   ],
-    // },
-    // {
-    //   title: 'Settings',
-    //   url: '#',
-    //   icon: Settings2,
-    //   items: [
-    //     {
-    //       title: 'General',
-    //       url: '#',
-    //     },
-    //     {
-    //       title: 'Team',
-    //       url: '#',
-    //     },
-    //     {
-    //       title: 'Billing',
-    //       url: '#',
-    //     },
-    //     {
-    //       title: 'Limits',
-    //       url: '#',
+    //       title: 'إشعارات الكهرباء',
+    //       url: '/electricity-bill',
+    //       pageName: 'electricity-bill',
+    //       pageId: 8,
+    //       requiredPermission: 'SELECT'
     //     },
     //   ],
     // },

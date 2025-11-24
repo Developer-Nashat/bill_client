@@ -265,3 +265,32 @@
     margin-right: 0.875rem;
   }
 }
+/* Add to your main CSS file */
+.disabled-menu-item {
+  opacity: 0.5;
+  cursor: not-allowed !important;
+  pointer-events: none;
+}
+
+.disabled-menu-item:hover {
+  background-color: transparent !important;
+}
+
+/* Tooltip for disabled items */
+.disabled-tooltip::before {
+  content: 'غير مصرح لك بالوصول إلى هذه الصفحة';
+  position: absolute;
+  background: #333;
+  color: white;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  white-space: nowrap;
+  z-index: 1000;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.disabled-tooltip:hover::before {
+  opacity: 1;
+}

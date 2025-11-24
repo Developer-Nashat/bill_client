@@ -102,4 +102,5 @@ export interface CustomerDetail {
   TRANS_NO?: string
   TARRIFF_NO?: number
   TYPE_NAME?: string
+  BRANCH_NAME?: string
 }

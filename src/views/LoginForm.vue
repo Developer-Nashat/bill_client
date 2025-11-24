@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref, onMounted } from 'vue'
-import { useRouter } from 'vue-router'
+import { useRouter, useRoute } from 'vue-router'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
@@ -19,7 +19,7 @@ import { useToast } from '@/composables/useToast'
 import type { Branch } from '@/types/types'
 
 const router = useRouter()
-// const authStore = useAuthStore()
+const route = useRoute()
 const auth = useAuthStore()
 
 const { showSuccessToast, showErrorToast } = useToast()
@@ -43,6 +43,7 @@ onMounted(async () => {
     branches.value = response.data
   } catch (err) {
     const error = err as { response: { data: { message: string } } }
+    console.log(err)
     errorMessage.value = error.response?.data?.message || 'Failed to load branches'
     showErrorToast(errorMessage.value)
   } finally {
@@ -55,15 +56,12 @@ const handleSubmit = async () => {
   errorMessage.value = ''
 
   try {
-    await auth.login(formData.value).then(() => {
-      showSuccessToast('تم تسجيل الدخول بنجاح' + '\n' + 'مرحباً بعودتك!')
+    await auth.login(formData.value)
+    showSuccessToast('تم تسجيل الدخول بنجاح' + '\n' + 'مرحباً بعودتك!')
 
-      router.push('/dashboard')
-    })
-
-    // router.push(router.currentRoute.value.query.redirect || '/dashboard')
-  } catch (error) {
-    errorMessage.value = 'فشل تسجيل الدخول - الرجاء التأكد من بيانات الدخول'
+    // Navigation will be handled by the auth store's redirectAfterLogin method
+  } catch (error: any) {
+    errorMessage.value = error || 'فشل تسجيل الدخول - الرجاء التأكد من بيانات الدخول'
     showErrorToast(errorMessage.value)
   } finally {
     isLoading.value = false
@@ -127,6 +125,11 @@ const handleSubmit = async () => {
         <div class="mb-8 text-right">
           <h2 class="text-2xl font-bold text-gray-800">تسجيل دخول الموظفين</h2>
           <p class="text-gray-600">الرجاء إدخال بيانات الدخول الخاصة بك</p>
+        </div>
+
+        <!-- Show error message if exists -->
+        <div v-if="errorMessage" class="mb-4 p-3 bg-red-50 border border-red-200 rounded-lg">
+          <p class="text-red-700 text-sm text-right">{{ errorMessage }}</p>
         </div>
 
         <form @submit.prevent="handleSubmit" class="space-y-5">

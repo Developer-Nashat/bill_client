@@ -8,6 +8,10 @@ export default {
     return api.get(`/customer-details/${branchNo}`)
   },
 
+  getCustomerPayments(branchNo: number) {
+    return api.get(`/customerPayments/${branchNo}`)
+  },
+
   getMaxSeqNo(branchNo: number) {
     return api.get(`/maxSeqNo/${branchNo}`)
   },
